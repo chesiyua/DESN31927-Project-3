@@ -1,0 +1,20 @@
+{
+  "name": "common-table",
+  "version": "1.0.0",
+  "description": "Restaurant ordering demo: menu from TheMealDB, orders in MongoDB, AI reads ingredients to balance the whole table.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx netlify-cli dev",
+    "seed": "node --env-file=.env scripts/seed.js",
+    "rerate": "node --env-file=.env scripts/seed.js --rerate"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2",
+    "serverless-http": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

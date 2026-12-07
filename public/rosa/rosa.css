@@ -1,0 +1,79 @@
+/* Chef Rosa, the tomato desktop pet. Everything she looks like lives in this file.
+   Uses the site's colour variables (--ink, --paper, --sun, --green, --pen, --redpen, --mute) from css/style.css. */
+
+.rosa { position: fixed; left: 0; top: 0; z-index: 6; width: 72px; transition: transform .9s cubic-bezier(.35, .1, .25, 1); pointer-events: none; }
+.rosa.still, .rosa.dragging { transition: none; }
+.rosa[hidden], .rosa-bubble[hidden], .rosa-sug[hidden], .rosa .ai[hidden], .dd-rosa[hidden] { display: none; }
+.rosa > * { pointer-events: auto; }
+.rosa-btn { position: relative; display: block; width: 72px; height: 78px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.rosa-btn::before { content: ""; position: absolute; left: 14px; right: 14px; bottom: -3px; height: 9px; border-radius: 50%; background: rgba(40, 20, 10, .22); transition: transform .3s, opacity .3s; }
+.rosa-btn:focus-visible { outline: 3px solid var(--pen); outline-offset: 4px; border-radius: 50%; }
+.rosa-btn svg { position: relative; display: block; width: 72px; height: 78px; transform-origin: 50% 100%; transition: transform .2s; }
+.rosa-btn:hover svg { transform: rotate(-6deg); }
+.rosa-btn .r-eyes { transform-box: fill-box; transform-origin: center; animation: rosa-blink 5.2s infinite; }
+@keyframes rosa-blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.rosa-btn .r-look { transition: transform .15s; }
+
+/* Walking, hopping, being carried, landing */
+.rosa.walking svg { animation: rosa-walk .3s ease-in-out infinite alternate; }
+@keyframes rosa-walk { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-6px) rotate(5deg); } }
+.rosa.hop svg { animation: rosa-hop .65s cubic-bezier(.3, .6, .4, 1); }
+@keyframes rosa-hop { 0% { transform: scale(1.1, .9); } 35% { transform: translateY(-26px) scale(.94, 1.06); } 70% { transform: translateY(0) scale(1.12, .88); } 100% { transform: none; } }
+.rosa.dragging .rosa-btn { cursor: grabbing; }
+.rosa.dragging svg { animation: rosa-dangle .5s ease-in-out infinite alternate; }
+.rosa.dragging .rosa-btn::before { transform: translateY(14px) scale(.6); opacity: .5; }
+@keyframes rosa-dangle { from { transform: rotate(-10deg) scale(.96, 1.06); } to { transform: rotate(10deg) scale(.96, 1.06); } }
+.rosa.land svg { animation: rosa-land .52s cubic-bezier(.3, .6, .4, 1.4); }
+@keyframes rosa-land { 0% { transform: scale(1.22, .78); } 50% { transform: scale(.94, 1.08); } 100% { transform: none; } }
+.rosa.talking .r-arm-r { transform-box: fill-box; transform-origin: 20% 50%; animation: rosa-wave .5s ease-in-out 4 alternate; }
+@keyframes rosa-wave { from { transform: rotate(0); } to { transform: translateY(-8px) rotate(-30deg); } }
+
+/* Napping */
+.rosa-zz { display: none; position: absolute; top: -6px; right: -4px; font-family: Caveat, cursive; font-weight: 700; font-size: 20px; color: var(--pen); line-height: 1; }
+.rosa-zz i { font-style: normal; font-size: .8em; }
+.rosa.quiet .rosa-zz { display: block; animation: rosa-zz 2.6s ease-in-out infinite; }
+.rosa.quiet .rosa-btn svg { animation: rosa-breathe 2.6s ease-in-out infinite; }
+@keyframes rosa-zz { 0% { opacity: 0; transform: translate(0, 6px); } 30%, 70% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -12px); } }
+@keyframes rosa-breathe { 50% { transform: scale(1.03, .97); } }
+
+/* Her speech bubble: above her, or below when she stands near the top; it opens towards the middle of the screen */
+.rosa-bubble { position: absolute; left: 0; bottom: calc(100% + 16px); width: min(330px, calc(100vw - 24px)); padding: 14px 16px 12px; background: var(--paper); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 18px 18px 18px 4px; box-shadow: 0 18px 34px -16px rgba(40, 20, 10, .55); transform-origin: 24px 100%; animation: rosa-in .3s cubic-bezier(.2, 1.4, .4, 1); }
+.rosa-bubble::after { content: ""; position: absolute; left: 24px; bottom: -13px; width: 20px; height: 20px; background: var(--paper); border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(45deg) skew(8deg, 8deg); }
+.rosa.right .rosa-bubble { left: auto; right: 0; border-radius: 18px 18px 4px 18px; transform-origin: calc(100% - 24px) 100%; }
+.rosa.right .rosa-bubble::after { left: auto; right: 24px; }
+.rosa.below .rosa-bubble { bottom: auto; top: calc(100% + 16px); border-radius: 4px 18px 18px 18px; transform-origin: 24px 0; }
+.rosa.below.right .rosa-bubble { border-radius: 18px 4px 18px 18px; }
+.rosa.below .rosa-bubble::after { bottom: auto; top: -13px; transform: rotate(225deg) skew(8deg, 8deg); }
+@keyframes rosa-in { from { opacity: 0; transform: scale(.6) rotate(-4deg); } to { opacity: 1; transform: none; } }
+.rosa-who { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-weight: 900; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.rosa-who .ai { font-size: 11px; padding: 0 6px; letter-spacing: 0; }
+.rosa-line { margin: 4px 0 0; font-family: Caveat, cursive; font-weight: 700; font-size: 25px; line-height: 1.08; }
+.rosa-sug { display: grid; gap: 6px; margin-top: 10px; }
+.rs { display: flex; align-items: center; gap: 10px; padding: 7px 7px 7px 12px; border-radius: 12px; background: var(--sun); }
+.rs > span { flex: 1; min-width: 0; }
+.rs b { display: block; font-weight: 800; font-size: 15px; line-height: 1.2; }
+.rs small { display: block; font-size: 13px; color: #4a453d; }
+.rs-done .kao { font-size: 13px; }
+.rs button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: var(--green); color: #fff; font-family: Caveat, cursive; font-weight: 700; font-size: 21px; cursor: pointer; white-space: nowrap; }
+.rosa-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin-top: 10px; }
+#rosa-thanks { min-height: 38px; padding: 0 14px; border: 0; border-radius: 19px; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+#rosa-quiet, #rosa-move { font-size: 14px; color: var(--mute); }
+
+/* Inside a dish card: a note from Rosa next to the order button */
+.dd-rosa { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 8px 12px 8px 6px; background: var(--sun); border-radius: 4px; transform: rotate(-.8deg); box-shadow: 0 8px 14px -10px rgba(40, 20, 10, .6); font-family: Caveat, cursive; font-weight: 700; font-size: 22px; line-height: 1.1; animation: rosa-in .3s ease-out; }
+.dd-rosa svg { width: 38px; height: 41px; flex: none; }
+
+@media (max-width: 560px) { .rosa-line { font-size: 23px; } }
+@media print { .rosa { display: none; } }
+
+.rosa-line .kao { animation: kao-bob 2.4s ease-in-out infinite; }
+@keyframes kao-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+.rosa-line .kao, .dd-rosa .kao { font-size: .72em; }
+
+.dd-rosa .ai { flex: none; align-self: flex-start; font-family: Archivo, sans-serif; font-size: 11px; }
+.rosa-who .ai { text-transform: none; }
+
+/* Writing the chef's note: a little scribbling wobble (walking still wins while she walks over) */
+.rosa.writing:not(.walking) svg { animation: rosa-scribble .32s ease-in-out infinite alternate; }
+.rosa.writing .r-arm-r { transform-box: fill-box; transform-origin: 20% 50%; animation: rosa-wave .3s ease-in-out infinite alternate; }
+@keyframes rosa-scribble { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-2px); } }

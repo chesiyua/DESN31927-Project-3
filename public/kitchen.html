@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Common Table · Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="steel">
+
+<header class="hd">
+  <a class="brand" href="./">
+    <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#b3321f"/><circle cx="20" cy="20" r="13" fill="#fff"/><path d="M20 20 L20 9 A11 11 0 0 1 31 20 Z" fill="#a2402a"/><path d="M20 20 L31 20 A11 11 0 0 1 20 31 Z" fill="#3f8f3a"/><path d="M20 20 L20 31 A11 11 0 0 1 9 20 Z" fill="#e0a521"/><path d="M20 20 L9 20 A11 11 0 0 1 20 9 Z" fill="#7a4b94"/></svg>
+    Common Table
+  </a>
+  <nav class="nav" aria-label="Views">
+    <a href="./">Dining room</a>
+    <a href="kitchen.html" aria-current="page">Kitchen</a>
+  </nav>
+</header>
+
+<main class="kitchen">
+  <div class="kh">
+    <div>
+      <h1>The pass</h1>
+      <p>The yellow copy of every guest check lands here when a table sends its order. <span id="updated" role="status"></span></p>
+    </div>
+    <div class="kc" aria-label="Open tickets">
+      <div><b id="c-new">0</b><span>new</span></div>
+      <div><b id="c-cooking">0</b><span>cooking</span></div>
+      <div><b id="c-ready">0</b><span>ready</span></div>
+    </div>
+  </div>
+  <div class="railwrap"><div class="rail" id="rail" aria-live="polite" tabindex="-1"></div></div>
+
+  <section class="stock" aria-labelledby="stock-h">
+    <div class="stock-h">
+      <h2 id="stock-h">Tonight's dishes</h2>
+      <p>Switch a dish off when it runs out. Diners see it stamped “Sold out” within half a minute, and it cannot be ordered.</p>
+    </div>
+    <div class="stock-list" id="stock"></div>
+  </section>
+
+  <!-- Not for the cooks: a look behind the scenes, folded away until someone opens it -->
+  <details class="ailog" id="ailog">
+    <summary>
+      <span class="ailog-h">Gemini at work <span class="gem-mark" aria-hidden="true">✦</span></span>
+      <span class="ailog-teaser" id="ai-teaser">Behind the scenes: what the AI has been doing</span>
+    </summary>
+    <p class="ailog-about">Every time the site asks Google Gemini something, the server writes it to MongoDB (the <code>ai_logs</code> collection): what was asked, what Gemini answered and how long it took. When Gemini does not answer in time, simple rules step in, and that is logged too. <span id="ai-model"></span></p>
+    <div class="ai-stats" id="ai-stats" aria-live="polite">
+      <div><b id="ai-calls">0</b><span>calls to Gemini today</span></div>
+      <div><b id="ai-ok">0</b><span>answered by Gemini</span></div>
+      <div><b id="ai-rules">0</b><span>rules stepped in</span></div>
+      <div><b id="ai-ms">–</b><span>average answer time</span></div>
+      <div><b id="ai-rated">0</b><span>dishes rated by Gemini</span></div>
+    </div>
+    <h3 class="ai-recent-h">Latest calls</h3>
+    <ol class="ai-recent" id="ai-recent"></ol>
+  </details>
+</main>
+
+<template id="ticket-tpl">
+  <article class="kt">
+    <h3><span class="kt-meta"></span><span class="kt-no"></span></h3>
+    <span class="st"></span>
+    <span class="kt-allergy" hidden>Allergy</span>
+    <ul class="kt-items"></ul>
+    <p class="kt-tnote" hidden></p>
+    <button type="button" class="kt-next"></button>
+  </article>
+</template>
+
+<template id="ailog-tpl">
+  <li class="al">
+    <span class="al-time"></span>
+    <span class="al-what"><b class="al-kind"></b> <span class="al-detail"></span></span>
+    <span class="al-src"></span>
+    <q class="al-said"></q>
+  </li>
+</template>
+
+<script type="module" src="js/kitchen.js"></script>
+</body>
+</html>
